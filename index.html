@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الإرشاد المهني - الصف الثامن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #ecf0f1;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            background: #ecf0f1;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2c3e50;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .tab i {
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .tab:hover {
+            background: #d5dbdb;
+        }
+        
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .session-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .info-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .info-item .label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .info-item input, .info-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            border-right: 4px solid #3498db;
+            padding-right: 20px;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h2 i {
+            margin-left: 10px;
+            color: #3498db;
+        }
+        
+        .objectives {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .objectives h3 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .objectives ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+        
+        .objectives li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .objectives li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            color: #27ae60;
+        }
+        
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .activity-table th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .activity-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        .activity-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .activity-table tr:hover {
+            background: #e8f4fc;
+        }
+        
+        .execution-section {
+            margin: 40px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .execution-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .execution-header i {
+            font-size: 2rem;
+            margin-left: 15px;
+        }
+        
+        .execution-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .execution-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .execution-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .execution-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            vertical-align: top;
+        }
+        
+        .execution-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .notes {
+            background: #fffde7;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .notes h3 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+        
+        .notes ul {
+            padding-right: 20px;
+        }
+        
+        .notes li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .signature {
+            margin: 10px;
+        }
+        
+        .signature .label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .signature .line {
+            height: 2px;
+            background: #ecf0f1;
+            width: 200px;
+            margin: 5px auto;
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .print-btn:hover {
+            background: #2ecc71;
+            transform: translateY(-3px);
+        }
+        
+        .session-overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .session-overview h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .session-overview p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .session-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .session-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        
+        .session-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .session-card h3 i {
+            margin-left: 10px;
+            color: #3498db;
+        }
+        
+        .session-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .summary-section {
+            background: #e8f4fc;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #3498db;
+        }
+        
+        .summary-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .summary-table th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .summary-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .summary-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .summary-totals {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .total-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            margin: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .total-box .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .tabs {
+                display: none;
+            }
+            
+            .tab-content {
+                display: block !important;
+                page-break-before: always;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .activity-table, .execution-table, .summary-table {
+                font-size: 0.9rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                border-bottom: 1px solid #ddd;
+            }
+            
+            .session-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>دليل الإرشاد المهني - الصف الثامن</h1>
+            <div class="subtitle">الوحدة الثانية: الاهتمامات والميول المهنية وسوق العمل</div>
+        </div>
+        
+        <div class="session-overview">
+            <h2>نظرة عامة على الوحدة</h2>
+            <p>تهدف هذه الوحدة إلى تعميق فهم الطلبة لميولهم المهنية وربطها بسوق العمل، وتنمية مهارات التفكير الناقد واتخاذ القرار، وإعدادهم لمرحلة التخطيط المهني في الصف التاسع</p>
+        </div>
+        
+        <div class="session-grid">
+            <div class="session-card" onclick="openTab(event, 'session1')">
+                <h3><i class="fas fa-sync-alt"></i> الجلسة 1</h3>
+                <p>مراجعة استكشاف الميول المهنية</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session2')">
+                <h3><i class="fas fa-brain"></i> الجلسة 2</h3>
+                <p>التفكير الناقد</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session3')">
+                <h3><i class="fas fa-briefcase"></i> الجلسة 3</h3>
+                <p>التعرف على أنواع المهن في السوق المحلي</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session4')">
+                <h3><i class="fas fa-link"></i> الجلسة 4</h3>
+                <p>الربط بين الدراسة والمستقبل المهني</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session5')">
+                <h3><i class="fas fa-female"></i> الجلسة 5</h3>
+                <p>المرأة والمهن (المرأة في سوق العمل)</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session6')">
+                <h3><i class="fas fa-route"></i> الجلسة 6</h3>
+                <p>رحلة في عالم المهن (زيارة ميدانية)</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session7')">
+                <h3><i class="fas fa-balance-scale"></i> الجلسة 7</h3>
+                <p>اتخاذ القرار</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session8')">
+                <h3><i class="fas fa-tasks"></i> الجلسة 8</h3>
+                <p>مهارات التخطيط - التخطيط الناجح</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'session9')">
+                <h3><i class="fas fa-chart-bar"></i> الجلسة 9</h3>
+                <p>اختبار قياس الميول المهنية</p>
+            </div>
+            <div class="session-card" onclick="openTab(event, 'summary')">
+                <h3><i class="fas fa-chart-pie"></i> ملخص النشاط</h3>
+                <p>إحصائيات وتقييم شامل للوحدة</p>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'session1')">
+                <i class="fas fa-sync-alt"></i> الجلسة 1: مراجعة الميول المهنية
+            </button>
+            <button class="tab" onclick="openTab(event, 'session2')">
+                <i class="fas fa-brain"></i> الجلسة 2: التفكير الناقد
+            </button>
+            <button class="tab" onclick="openTab(event, 'session3')">
+                <i class="fas fa-briefcase"></i> الجلسة 3: المهن في السوق المحلي
+            </button>
+            <button class="tab" onclick="openTab(event, 'session4')">
+                <i class="fas fa-link"></i> الجلسة 4: الربط بين الدراسة والمستقبل
+            </button>
+            <button class="tab" onclick="openTab(event, 'session5')">
+                <i class="fas fa-female"></i> الجلسة 5: المرأة والمهن
+            </button>
+            <button class="tab" onclick="openTab(event, 'session6')">
+                <i class="fas fa-route"></i> الجلسة 6: رحلة في عالم المهن
+            </button>
+            <button class="tab" onclick="openTab(event, 'session7')">
+                <i class="fas fa-balance-scale"></i> الجلسة 7: اتخاذ القرار
+            </button>
+            <button class="tab" onclick="openTab(event, 'session8')">
+                <i class="fas fa-tasks"></i> الجلسة 8: مهارات التخطيط
+            </button>
+            <button class="tab" onclick="openTab(event, 'session9')">
+                <i class="fas fa-chart-bar"></i> الجلسة 9: اختبار الميول المهنية
+            </button>
+            <button class="tab" onclick="openTab(event, 'summary')">
+                <i class="fas fa-chart-pie"></i> ملخص النشاط
+            </button>
+        </div>
+        
+        <!-- الجلسة 1: مراجعة استكشاف الميول المهنية -->
+        <div id="session1" class="tab-content active">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>مراجعة وتعميق فهم الطلبة لميولهم المهنية وربطها بقدراتهم واهتماماتهم</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على مفهوم الميول المهنية وأهميتها في التخطيط للمستقبل</li>
+                        <li><strong>مهاراتي:</strong> يطور الطالب قدرته على تحليل ميوله المهنية وربطها بقدراته</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية فهم ميوله المهنية في اتخاذ قرارات مستقبلية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>بعد أن تعرف الطلبة في الصف السابع على مفهوم الميول المهنية بشكل أساسي، تأتي هذه الجلسة لتعميق هذا الفهم وربطه بقدراتهم واهتماماتهم الحالية. فهم الميول المهنية يساعد الطلبة على تحديد المسارات التعليمية والمهنية التي قد تناسبهم في المستقبل، مما يسهل عملية اتخاذ القرارات في مراحل لاحقة.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"ميولي المهنية"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - الطلبة يقفون في دائرة<br>
+                                - كل طالب يذكر اسمه وميلاً مهنياً اكتشفه في الصف السابع<br>
+                                - يذكر سبب اعتقاده أن هذا الميل يناسبه
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>عصف ذهني للميول المهنية</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - يُكتب كلمة "الميول المهنية" في وسط اللوح<br>
+                                - يُطلب من الطلبة ذكر الميول المهنية التي تعرفوها<br>
+                                - مناقشة تطور مفهوم الميول المهنية من الصف السابع إلى الثامن
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"خريطة الميول"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق بيضاء<br>
+                                أقلام تلوين<br>
+                                أقلام رصاص
+                            </td>
+                            <td>
+                                - توزيع أوراق على الطلبة<br>
+                                - كل طالب يرسم خريطة لميوله المهنية:<br>
+                                &nbsp;&nbsp;• في المركز: الميول المهنية الأساسية<br>
+                                &nbsp;&nbsp;• الفروع: المهام والأنشطة المرتبطة بكل ميل<br>
+                                &nbsp;&nbsp;• الروابط: العلاقة بين الميول المختلفة<br>
+                                - مناقشة الخرائط في مجموعات صغيرة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما الميول المهنية التي اكتشفتها اليوم؟"<br>
+                                - "كيف يمكن لهذه الميول أن تؤثر على اختياراتك المستقبلية؟"<br>
+                                - "ما الميول المهنية التي ترغب في تطويرها؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 2: التفكير الناقد -->
+        <div id="session2" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تنمية مهارات التفكير الناقد لدى الطلبة وتطبيقها في عملية التوجيه المهني</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على مفهوم التفكير الناقد وأهميته في التوجيه المهني</li>
+                        <li><strong>مهاراتي:</strong> يكتسب الطالب مهارات تحليل المعلومات وتقييم البدائل المهنية</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية التفكير الناقد في اتخاذ قرارات مهنية سليمة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>التفكير الناقد هو مهارة أساسية في عالم اليوم المتغير بسرعة، وهو القدرة على تحليل المعلومات بشكل موضوعي، وتقييم الحجج، واتخاذ قرارات مستنيرة. في مجال التوجيه المهني، يساعد التفكير الناقد الطلبة على تقييم الخيارات المهنية المختلفة بشكل واقعي، وفهم متطلبات سوق العمل، واتخاذ قرارات مستقبلية بناءً على معلومات دقيقة وتحليل عميق.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"صح أم خطأ"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يطرح عبارات عن مهن مختلفة<br>
+                                - الطلبة يقفون إذا اعتقدوا أن العبارة صحيحة<br>
+                                - يجلسون إذا اعتقدوا أنها خاطئة<br>
+                                - مناقشة الإجابات الصحيحة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>مفهوم التفكير الناقد</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - تعريف مفهوم التفكير الناقد<br>
+                                - مناقشة أهمية التفكير الناقد في التوجيه المهني<br>
+                                - ذكر أمثلة على تطبيقات التفكير الناقد في الحياة المهنية
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"تحليل حالة مهنية"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق حالة مهنية<br>
+                                أقلام<br>
+                                لوح
+                            </td>
+                            <td>
+                                - تقسيم الطلبة لمجموعات صغيرة<br>
+                                - توزيع حالات مهنية مختلفة على المجموعات<br>
+                                - كل مجموعة تحلل الحالة باستخدام التفكير الناقد:<br>
+                                &nbsp;&nbsp;• تحديد المشكلة أو التحدي<br>
+                                &nbsp;&nbsp;• جمع المعلومات ذات الصلة<br>
+                                &nbsp;&nbsp;• تقييم البدائل الممكنة<br>
+                                &nbsp;&nbsp;• اتخاذ قرار مستنير<br>
+                                - عرض النتائج ومناقشتها
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "كيف ساعدك التفكير الناقد في تحليل الحالة المهنية؟"<br>
+                                - "ما المهارات التي تحتاجها لتطوير تفكيرك الناقد؟"<br>
+                                - "كيف يمكنك تطبيق التفكير الناقد في اختياراتك المهنية؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 3: التعرف على أنواع المهن في السوق المحلي -->
+        <div id="session3" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تعريف الطلبة بأنواع المهن المختلفة في السوق المحلي ومتطلباتها</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على تصنيفات المهن في السوق المحلي ومتطلبات كل مهنة</li>
+                        <li><strong>مهاراتي:</strong> يكتسب الطالب مهارات البحث عن المعلومات المتعلقة بالمهن المختلفة</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية التنوع المهني في تنمية المجتمع</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>السوق المحلي يعج بأنواع مختلفة من المهن التي تلبي احتياجات المجتمع المختلفة. فهم هذه المهن ومتطلباتها يساعد الطلبة على التخطيط لمستقبلهم المهني بشكل أفضل. تختلف المهن في طبيعة العمل، والمهارات المطلوبة، ومستوى التعليم المطلوب، والفرص المتاحة، والتحديات المرتبطة بها. التعرف على هذه المهن في مرحلة مبكرة يمنح الطلبة فرصة لتحضير أنفسهم بشكل أفضل للمسار المهني الذي يختارونه.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"المهن الخفية"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يذكر مهنة معروفة<br>
+                                - الطلبة يذكرون مهناً مرتبطة بها ولكنها أقل شهرة<br>
+                                - تستمر اللعبة مع ذكر مهن مختلفة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>تصنيف المهن</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - مناقشة تصنيفات المهن المختلفة (مثل: مهن إنتاجية، خدمية، تقنية...)<br>
+                                - ذكر أمثلة على كل تصنيف<br>
+                                - مناقشة أهمية كل تصنيف في السوق المحلي
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"استكشاف المهن المحلية"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق بحث<br>
+                                أقلام<br>
+                                أجهزة كمبيوتر (إن وجدت)<br>
+                                لوح
+                            </td>
+                            <td>
+                                - تقسيم الطلبة لمجموعات<br>
+                                - كل مجموعة تبحث عن مهن محلية في مجال معين (صحة، تعليم، تجارة، صناعة...)<br>
+                                - كل مجموعة تجمع معلومات عن:<br>
+                                &nbsp;&nbsp;• المهام الرئيسية للمهنة<br>
+                                &nbsp;&nbsp;• المهارات المطلوبة<br>
+                                &nbsp;&nbsp;• مستوى التعليم المطلوب<br>
+                                &nbsp;&nbsp;• الفرص والتحديات<br>
+                                - عرض النتائج ومناقشتها
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما المهن التي لم تكن تعرفها قبل هذه الجلسة؟"<br>
+                                - "ما المهن التي تثير اهتمامك؟ ولماذا؟"<br>
+                                - "كيف يمكنك معرفة المزيد عن المهن التي تهمك؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 4: الربط بين الدراسة والمستقبل المهني – لقاء تفاعلي مع الأهالي -->
+        <div id="session4" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>ربط المواد الدراسية بالمستقبل المهني من خلال لقاء تفاعلي مع الأهالي</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على العلاقة بين المواد الدراسية والمهن المختلفة</li>
+                        <li><strong>مهاراتي:</strong> يطور الطالب قدرته على توجيه أسئلة استقصائية للأهالي حول خبراتهم المهنية</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية الدراسة في تحقيق أهدافه المهنية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>غالباً ما يرى الطلبة المواد الدراسية كمواد منفصلة عن حياتهم العملية المستقبلية. هذه الجلسة تهدف إلى إظهار الروابط الوثيقة بين ما يدرسه الطلبة والمهن المختلفة التي يمكن أن يمارسوها في المستقبل. من خلال مشاركة الأهالي خبراتهم المهنية، يمكن للطلبة فهم كيف تساهم المواد الدراسية المختلفة في بناء المهارات اللازمة للنجاح في مجالات مهنية متنوعة.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"المادة والمهنة"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يذكر مادة دراسية<br>
+                                - الطلبة يذكرون مهناً مرتبطة بهذه المادة<br>
+                                - تكرار اللعبة مع مواد مختلفة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>إعداد الأسئلة</td>
+                            <td>10 دقائق</td>
+                            <td>أوراق، أقلام</td>
+                            <td>
+                                - شرح أهمية اللقاء مع الأهالي<br>
+                                - الطلبة يعدون أسئلة استقصائية للأهالي حول:<br>
+                                &nbsp;&nbsp;• مهنتهم الحالية<br>
+                                &nbsp;&nbsp;• المواد الدراسية التي أفادتهم في مهنتهم<br>
+                                &nbsp;&nbsp;• المهارات التي يحتاجها الشباب للنجاح<br>
+                                &nbsp;&nbsp;• نصائحهم للطلاب
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"لقاء مع الأهالي"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أهالي من مختلف المهن<br>
+                                أوراق ملاحظات<br>
+                                أقلام
+                            </td>
+                            <td>
+                                - تقسيم الطلبة لمجموعات صغيرة<br>
+                                - كل مجموعة تجلس مع أحد الأهالي<br>
+                                - الطلبة يطرحون أسئلتهم المعدة مسبقاً<br>
+                                - تدوين الملاحظات والإجابات<br>
+                                - تبادل الأدوار إذا سمح الوقت
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما المعلومات الجديدة التي تعلمتها من الأهالي؟"<br>
+                                - "كيف ترتبط المواد الدراسية بالمهن المختلفة؟"<br>
+                                - "ما المهارات التي تحتاج لتطويرها لمستقبلك المهني؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 5: المرأة والمهن (المرأة في سوق العمل) -->
+        <div id="session5" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تعريف الطلبة بدور المرأة في سوق العمل وتحدياتها وإنجازاتها</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على تاريخ مشاركة المرأة في سوق العمل والمهن المتاحة لها</li>
+                        <li><strong>مهاراتي:</strong> يطور الطالب قدرته على تحليل التحديات والفرص أمام المرأة في سوق العمل</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب دور المرأة في تنمية المجتمع ويدعم المساواة في الفرص</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>شهدت مشاركة المرأة في سوق العمل تطوراً كبيراً خلال العقود الأخيرة، حيث أصبحت تشغل مناصب في مختلف المجالات والمهن التي كانت حكراً على الرجال في الماضي. رغم هذا التقدم، لا تزال المرأة تواجه تحديات متعددة في سوق العمل مثل التمييز، وتحقيق التوازن بين العمل والأسرة، والوصول إلى المناصب القيادية. هذه الجلسة تهدف إلى تعريف الطلبة بهذه القضايا وتشجيعهم على دعم المساواة في الفرص المهنية بين الجنسين.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"نساء مؤثرات"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يذكر مجالاً مهنياً (مثل الطب، الهندسة، الفن...)<br>
+                                - الطلبة يذكرون اسم امرأة مؤثرة في هذا المجال<br>
+                                - تكرار اللعبة مع مجالات مختلفة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>تاريخ مشاركة المرأة</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - عرض تاريخي لمشاركة المرأة في سوق العمل<br>
+                                - مناقشة التطورات الرئيسية في هذا المجال<br>
+                                - ذكر أمثلة على نساء رائدات في مختلف المهن
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"المرأة في المهن"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق بحث<br>
+                                أقلام<br>
+                                لوح
+                            </td>
+                            <td>
+                                - تقسيم الطلبة لمجموعات<br>
+                                - كل مجموعة تبحث عن:<br>
+                                &nbsp;&nbsp;• نسبة مشاركة المرأة في مجال معين<br>
+                                &nbsp;&nbsp;• التحديات التي تواجهها<br>
+                                &nbsp;&nbsp;• الإنجازات التي حققتها<br>
+                                &nbsp;&nbsp;• نماذج نسائية ناجحة في هذا المجال<br>
+                                - عرض النتائج ومناقشتها
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما المعلومات الجديدة التي تعلمتها عن مشاركة المرأة في سوق العمل؟"<br>
+                                - "كيف يمكن دعم المرأة في سوق العمل؟"<br>
+                                - "ما تأثير هذه المعلومات على رؤيتك لمستقبلك المهني؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 6: رحلة في عالم المهن (زيارة ميدانية) -->
+        <div id="session6" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تعريف الطلبة على بيئة العمل الواقعية من خلال زيارة ميدانية لمؤسسة أو شركة</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على بيئة العمل الحقيقية والمهام اليومية للموظفين</li>
+                        <li><strong>مهاراتي:</strong> يطور الطالب قدرته على ملاحظة وتحليل بيئة العمل المهنية</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية الخبرة العملية في فهم متطلبات سوق العمل</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>الزيارات الميدانية توفر للطلبة فرصة فريدة للتعرف على بيئة العمل الواقعية بعيداً عن الفصول الدراسية. من خلال زيارة مؤسسة أو شركة، يمكن للطلبة رؤية المهام اليومية للموظفين، وفهم متطلبات الوظائف المختلفة، وطرح الأسئلة مباشرة على العاملين في هذه المهن. هذه الخبرة العملية تساعد الطلبة على تكوين فهم أعمق للمهن المختلفة وتأثيرها على المجتمع.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>التحضير للزيارة</td>
+                            <td>20 دقائق</td>
+                            <td>أوراق، أقلام</td>
+                            <td>
+                                - شرح هدف الزيارة وأهميتها<br>
+                                - الطلبة يعدون أسئلة استقصائية للموظفين<br>
+                                - مناقشة آداب السلوك أثناء الزيارة<br>
+                                - تحديد ما يجب ملاحظته خلال الزيارة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"الزيارة الميدانية"</td>
+                            <td>60-90 دقيقة</td>
+                            <td>
+                                دفتر ملاحظات<br>
+                                قلم<br>
+                                كاميرا (اختياري)
+                            </td>
+                            <td>
+                                - زيارة مؤسسة أو شركة محلية<br>
+                                - جولة في أقسام المؤسسة المختلفة<br>
+                                - لقاء مع موظفين من مختلف الأقسام<br>
+                                - طرح الأسئلة المعدة مسبقاً<br>
+                                - ملاحظة بيئة العمل والمهام اليومية
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong><br>بعد العودة من الزيارة</td>
+                            <td>30 دقيقة</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - مناقشة ملاحظات الطلبة خلال الزيارة<br>
+                                - مشاركة المعلومات التي تعلموها<br>
+                                - تحليل الإجابات التي حصلوا عليها من الموظفين<br>
+                                - ربط ما شاهدوه بالمواد الدراسية والمستقبل المهني
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="notes">
+                <h3>ملاحظات هامة:</h3>
+                <ul>
+                    <li>يجب التنسيق المسبق مع المؤسسة أو الشركة المراد زيارتها</li>
+                    <li>الحصول على موافقات أولياء الأمور للطلبة المشاركين في الزيارة</li>
+                    <li>تأمين وسيلة نقل مناسبة للطلبة</li>
+                    <li>توزيع الطلبة في مجموعات صغيرة أثناء الزيارة لضمان المشاركة الفعالة</li>
+                </ul>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 7: اتخاذ القرار -->
+        <div id="session7" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تمكين الطلبة من تطوير مهارات اتخاذ القرار في المواقف المهنية المختلفة</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على عملية اتخاذ القرار والعوامل المؤثرة فيها</li>
+                        <li><strong>مهاراتي:</strong> يكتسب الطالب مهارات تحليل البدائل واتخاذ قرارات مهنية مستنيرة</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية اتخاذ القرارات الواعية في بناء المستقبل المهني</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>اتخاذ القرار هو عملية اختيار بديل من بين عدة بدائل متاحة بناءً على معلومات وتحليل. في مجال التوجيه المهني، يواجه الطلبة العديد من القرارات المهمة التي تؤثر على مستقبلهم المهني مثل اختيار التخصص الدراسي، والمهنة المناسبة، ومسار التطوير المهني. تطوير مهارات اتخاذ القرار يساعد الطلبة على اتخاذ خيارات مستنيرة تتناسب مع ميولهم وقدراتهم وطموحاتهم.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"القرار الصعب"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يطرح موقفاً يتطلب اتخاذ قرار مهني<br>
+                                - الطلبة يختارون القرار الذي سيتخذونه في هذا الموقف<br>
+                                - مناقشة الأسباب التي دفعتهم لاختيار هذا القرار
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>عملية اتخاذ القرار</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - شرح خطوات عملية اتخاذ القرار:<br>
+                                &nbsp;&nbsp;• تحديد المشكلة أو الفرصة<br>
+                                &nbsp;&nbsp;• جمع المعلومات ذات الصلة<br>
+                                &nbsp;&nbsp;• تحديد البدائل الممكنة<br>
+                                &nbsp;&nbsp;• تقييم البدائل<br>
+                                &nbsp;&nbsp;• اتخاذ القرار<br>
+                                &nbsp;&nbsp;• تنفيذ القرار ومتابعته<br>
+                                - مناقشة أهمية كل خطوة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"قراري المهني"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق حالة<br>
+                                أقلام<br>
+                                لوح
+                            </td>
+                            <td>
+                                - تقسيم الطلبة لمجموعات<br>
+                                - توزيع حالات مهنية تتطلب اتخاذ قرارات<br>
+                                - كل مجموعة تطبق خطوات اتخاذ القرار على الحالة:<br>
+                                &nbsp;&nbsp;• تحديد المشكلة أو الفرصة<br>
+                                &nbsp;&nbsp;• جمع المعلومات ذات الصلة<br>
+                                &nbsp;&nbsp;• تحديد البدائل الممكنة<br>
+                                &nbsp;&nbsp;• تقييم البدائل<br>
+                                &nbsp;&nbsp;• اتخاذ القرار وتبريره<br>
+                                - عرض القرارات ومناقشتها
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما الصعوبات التي واجهتك في اتخاذ القرار؟"<br>
+                                - "كيف يمكنك تطبيق هذه الخطوات في قراراتك المهنية المستقبلية؟"<br>
+                                - "ما العوامل الأكثر أهمية بالنسبة لك عند اتخاذ قرار مهني؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 8: مهارات التخطيط - التخطيط الناجح -->
+        <div id="session8" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>تنمية مهارات التخطيط لدى الطلبة وتطبيقها في المجال المهني</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على مفهوم التخطيط وأهميته في النجاح المهني</li>
+                        <li><strong>مهاراتي:</strong> يكتسب الطالب مهارات وضع الخطط العملية لتحقيق الأهداف المهنية</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية التخطيط في تحقيق أهدافه المهنية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>التخطيط هو عملية تحديد الأهداف ووضع الاستراتيجيات والخطوات اللازمة لتحقيقها. في المجال المهني، يساعد التخطيط الفعال الأفراد على تحديد أهدافهم المهنية بوضوح، وتحديد الموارد والمهارات اللازمة، وتحديد الجدول الزمني المناسب، وتوقع التحديات المحتملة وإيجاد حلول لها. تطوير مهارات التخطيط في مرحلة مبكرة يمكّن الطلبة من التحضير بشكل أفضل لمستقبلهم المهني وزيادة فرص نجاحهم.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>لعبة تنشيطية</strong><br>"خطتي للمستقبل"</td>
+                            <td>5 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                - المرشد يذكر هدفاً مهنياً (مثل أن يصبح طبيباً)<br>
+                                - الطلبة يذكرون خطوات لتحقيق هذا الهدف<br>
+                                - تكرار اللعبة مع أهداف مهنية مختلفة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>مفهوم التخطيط</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - تعريف مفهوم التخطيط وأهميته<br>
+                                - مناقشة عناصر التخطيط الناجح:<br>
+                                &nbsp;&nbsp;• تحديد الأهداف بوضوح<br>
+                                &nbsp;&nbsp;• تحديد الموارد المتاحة<br>
+                                &nbsp;&nbsp;• وضع الخطوات والجدول الزمني<br>
+                                &nbsp;&nbsp;• تقييم التقدم وإجراء التعديلات<br>
+                                - ذكر أمثلة على تطبيقات التخطيط في المجال المهني
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"خطة مهنية"</td>
+                            <td>25 دقائق</td>
+                            <td>
+                                أوراق تخطيط<br>
+                                أقلام<br>
+                                لوح
+                            </td>
+                            <td>
+                                - كل طالب يختار هدفاً مهنياً يطمح لتحقيقه<br>
+                                - يطبق عناصر التخطيط الناجح على هذا الهدف:<br>
+                                &nbsp;&nbsp;• تحديد الهدف بوضوح<br>
+                                &nbsp;&nbsp;• تحديد المهارات والمعرفة المطلوبة<br>
+                                &nbsp;&nbsp;• تحديد الخطوات اللازمة<br>
+                                &nbsp;&nbsp;• وضع جدول زمني<br>
+                                &nbsp;&nbsp;• تحديد التحديات المحتملة وطرق التغلب عليها<br>
+                                - مشاركة الخطط في مجموعات صغيرة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "ما الصعوبات التي واجهتك في وضع الخطة؟"<br>
+                                - "كيف يمكن تطبيق مهارات التخطيط في حياتك اليومية؟"<br>
+                                - "ما أهمية التخطيط في تحقيق أهدافك المهنية؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الجلسة 9: اختبار قياس الميول المهنية -->
+        <div id="session9" class="tab-content">
+            <div class="session-info">
+                <div class="info-item">
+                    <div class="label">المنفذ</div>
+                    <input type="text" placeholder="اسم المنفذ">
+                </div>
+                <div class="info-item">
+                    <div class="label">عدد الطلبة</div>
+                    <input type="number" placeholder="عدد الطلبة">
+                </div>
+                <div class="info-item">
+                    <div class="label">المدرسة</div>
+                    <input type="text" placeholder="اسم المدرسة">
+                </div>
+                <div class="info-item">
+                    <div class="label">التاريخ</div>
+                    <input type="date">
+                </div>
+                <div class="info-item">
+                    <div class="label">الصفوف</div>
+                    <input type="text" placeholder="الصفوف المستهدفة">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> أهداف الجلسة</h2>
+                <div class="objectives">
+                    <h3>الهدف العام:</h3>
+                    <p>قياس ميول الطلبة المهنية وتحليل النتائج لتوجيههم بشكل أفضل</p>
+                    
+                    <h3>الأهداف التفصيلية:</h3>
+                    <ul>
+                        <li><strong>معرفي:</strong> يتعرف الطالب على أنواع اختبارات الميول المهنية وأهميتها</li>
+                        <li><strong>مهاراتي:</strong> يكتسب الطالب مهارات تحليل نتائج اختبارات الميول المهنية</li>
+                        <li><strong>وجداني:</strong> يقدر الطالب أهمية فهم ميوله المهنية في التخطيط للمستقبل</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-book"></i> مقدمة معرفية</h2>
+                <p>اختبارات الميول المهنية هي أدوات مصممة لقياس اهتمامات الفرد وتفضيلاته في مجالات مهنية مختلفة. تساعد هذه الاختبارات الطلبة على فهم ميولهم المهنية بشكل أفضل، وتحديد المجالات التي قد تناسبهم في المستقبل. من خلال تحليل نتائج هذه الاختبارات، يمكن للطلبة توجيه اختياراتهم التعليمية والمهنية بشكل أكثر دقة ووعي.</p>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ul"></i> خطة الجلسة</h2>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>النشاط</th>
+                            <th>المدة</th>
+                            <th>الأدوات اللازمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>نشاط تمهيدي</strong><br>مقدمة لاختبارات الميول المهنية</td>
+                            <td>10 دقائق</td>
+                            <td>لوح، أقلام</td>
+                            <td>
+                                - تعريف مفهوم اختبارات الميول المهنية<br>
+                                - شرح أنواع الاختبارات المختلفة وأهدافها<br>
+                                - مناقشة أهمية هذه الاختبارات في التوجيه المهني<br>
+                                - توضيح كيفية استخدام نتائج الاختبارات في التخطيط للمستقبل
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>نشاط رئيسي</strong><br>"اختبار الميول المهنية"</td>
+                            <td>30 دقيقة</td>
+                            <td>
+                                استبيان اختبار الميول المهنية<br>
+                                أقلام<br>
+                                مفتاح التصحيح
+                            </td>
+                            <td>
+                                - توزيع استبيان اختبار الميول المهنية على الطلبة<br>
+                                - شرح كيفية الإجابة على الأسئلة بوضوح<br>
+                                - الطلبة يجيبون على أسئلة الاختبار<br>
+                                - بعد الانتهاء، تصحيح الإجابات باستخدام مفتاح التصحيح<br>
+                                - تحليل النتائج وتفسيرها للطلبة
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>تقييم ونقاش ختامي</strong></td>
+                            <td>10 دقائق</td>
+                            <td>لا يوجد</td>
+                            <td>
+                                أسئلة للنقاش:<br>
+                                - "هل أظهرت النتائج ميولاً مهنية كنت تتوقعها؟"<br>
+                                - "هل هناك ميول جديدة اكتشفتها من خلال الاختبار؟"<br>
+                                - "كيف يمكنك استخدام هذه النتائج في التخطيط لمستقبلك المهني؟"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="notes">
+                <h3>ملاحظات هامة:</h3>
+                <ul>
+                    <li>يجب التأكد من أن الاختبار المستخدم مناسب للثقافة المحلية والبيئة التعليمية</li>
+                    <li>شرح للطلبة أن الاختبار هو أداة مساعدة وليس حاسماً في تحديد مستقبلهم المهني</li>
+                    <li>التأكيد على أن الميول المهنية يمكن أن تتطور مع الوقت والخبرة</li>
+                    <li>توفير دعم فردي للطلبة الذين يحتاجون إلى مساعدة في فهم نتائجهم</li>
+                </ul>
+            </div>
+            
+            <div class="execution-section">
+                <div class="execution-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>سجل التنفيذ</h3>
+                </div>
+                
+                <table class="execution-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>الصف</th>
+                            <th>الوقت</th>
+                            <th>عدد الطلبة</th>
+                            <th>ملاحظات التنفيذ</th>
+                            <th>توقيع المنفذ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الصف الأول</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثاني</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>الصف الثالث</td>
+                            <td><input type="text"></td>
+                            <td><input type="time"></td>
+                            <td><input type="number"></td>
+                            <td><input type="text"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- ملخص النشاط -->
+        <div id="summary" class="tab-content">
+            <div class="summary-section">
+                <h2><i class="fas fa-chart-pie"></i> ملخص النشاط - الصف الثامن</h2>
+                
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الجلسة</th>
+                            <th>اسم الجلسة</th>
+                            <th>عدد الطلبة</th>
+                            <th>اسم المنفذ</th>
+                            <th>التاريخ</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>مراجعة استكشاف الميول المهنية</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>التفكير الناقد</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>التعرف على أنواع المهن في السوق المحلي</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>الربط بين الدراسة والمستقبل المهني</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>المرأة والمهن (المرأة في سوق العمل)</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>رحلة في عالم المهن (زيارة ميدانية)</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>اتخاذ القرار</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>مهارات التخطيط - التخطيط الناجح</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>اختبار قياس الميول المهنية</td>
+                            <td><input type="number" class="student-count" placeholder="عدد الطلبة"></td>
+                            <td><input type="text" placeholder="اسم المنفذ"></td>
+                            <td><input type="date"></td>
+                            <td><input type="text" placeholder="ملاحظات"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="summary-totals">
+                    <div class="total-box">
+                        <div class="label">إجمالي عدد الطلبة</div>
+                        <div class="number" id="total-students">0</div>
+                    </div>
+                    <div class="total-box">
+                        <div class="label">عدد المنفذين</div>
+                        <div class="number" id="total-implementers">0</div>
+                    </div>
+                    <div class="total-box">
+                        <div class="label">عدد الجلسات المنفذة</div>
+                        <div class="number" id="total-sessions">9</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-chart-bar"></i> تحليل النتائج</h2>
+                <div class="objectives">
+                    <h3>ملاحظات عامة:</h3>
+                    <textarea rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Tajawal', sans-serif;" placeholder="اكتب ملاحظاتك العامة حول تنفيذ الجلسات..."></textarea>
+                    
+                    <h3 style="margin-top: 20px;">التوصيات:</h3>
+                    <textarea rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Tajawal', sans-serif;" placeholder="اكتب توصياتك لتطوير البرنامج..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="signature">
+                <div class="label">توقيع المرشد التربوي</div>
+                <div class="line"></div>
+                <div>___________________</div>
+            </div>
+            <div class="signature">
+                <div class="label">توقيع المعلم</div>
+                <div class="line"></div>
+                <div>___________________</div>
+            </div>
+            <div class="signature">
+                <div class="label">التاريخ</div>
+                <div class="line"></div>
+                <div>___________________</div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> طباعة السجل
+    </button>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            
+            // تحديث الإحصائيات عند فتح تبويب الملخص
+            if (tabName === 'summary') {
+                updateSummary();
+            }
+        }
+        
+        function updateSummary() {
+            // حساب إجمالي عدد الطلبة
+            var studentCounts = document.getElementsByClassName('student-count');
+            var totalStudents = 0;
+            for (var i = 0; i < studentCounts.length; i++) {
+                var count = parseInt(studentCounts[i].value) || 0;
+                totalStudents += count;
+            }
+            document.getElementById('total-students').textContent = totalStudents;
+            
+            // حساب عدد المنفذين الفريدين
+            var implementers = new Set();
+            var implementerInputs = document.querySelectorAll('#summary input[placeholder="اسم المنفذ"]');
+            for (var i = 0; i < implementerInputs.length; i++) {
+                if (implementerInputs[i].value.trim() !== '') {
+                    implementers.add(implementerInputs[i].value.trim());
+                }
+            }
+            document.getElementById('total-implementers').textContent = implementers.size;
+        }
+        
+        // إضافة مستمعين للأحداث لتحديث الإحصائيات تلقائياً
+        document.addEventListener('DOMContentLoaded', function() {
+            var inputs = document.querySelectorAll('#summary input');
+            for (var i = 0; i < inputs.length; i++) {
+                inputs[i].addEventListener('input', updateSummary);
+            }
+        });
+    </script>
+</body>
+</html>
